@@ -39,6 +39,12 @@ Edit `data/asma_ul_husna.json` or `data/categories.json`, then run:
 python3 scripts/build-data.py
 ```
 
+## WordPress page
+
+`wordpress/asma-ul-husna.html` is a self-contained version of the content for a WordPress page: a list layout, centred at up to 800px wide, with an "Open the App" button and the About section. To use it, add a **Custom HTML** block to the page and paste in the whole file. `wordpress/preview.html` shows how it looks.
+
+After editing the data, regenerate it with `python3 scripts/build-wordpress.py`. It doesn't affect the app.
+
 ## Run locally
 
 ```sh
