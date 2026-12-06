@@ -233,6 +233,9 @@
         "<p>The thematic categories group names by meaning to help with reflection. The Jalal (majesty), Jamal (beauty) and Kamal (perfection) grouping follows a traditional approach; scholars differ on where some names belong.</p>" +
         "<h3>Using the app</h3>" +
         "<p>Switch between List, Grid and Cards below. Use ▶ to auto scroll (or auto advance cards). Tap a name for full details. Settings let you choose what is shown, the classification, theme, fonts and scroll speed.</p>" +
+        '<h3>Disclaimer</h3>' +
+        '<p class="disclaimer">This content was compiled with care from the sources cited above, but it may contain errors in the Arabic, transliteration, meanings, references or benefits. It is not a religious ruling. Please verify with qualified scholars, and send corrections to the developer.</p>' +
+        '<p>Developer contact: <a href="mailto:sazakir12@gmail.com">sazakir12@gmail.com</a></p>' +
         '<p class="muted">Fonts: Amiri, Scheherazade New, Noto Naskh Arabic, Lateef, Reem Kufi, Aref Ruqaa, Inter and Lora, all under the SIL Open Font License.</p>' +
       "</div>";
   }

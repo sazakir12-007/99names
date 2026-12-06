@@ -1,5 +1,5 @@
 // Offline-first service worker. Bump VERSION whenever the ASSETS list changes.
-const VERSION = "v6";
+const VERSION = "v7";
 const CACHE = "99names-" + VERSION;
 const ASSETS = [
   "./",

@@ -107,6 +107,11 @@ def subheading(text):
                "letter-spacing:0.06em", esc(text))
 
 
+EMAIL = "sazakir12@gmail.com"
+DISCLAIMER = ("This content was compiled with care from the sources cited above, but it may contain errors "
+              "in the Arabic, transliteration, meanings, references or benefits. It is not a religious ruling. "
+              "Please verify with qualified scholars, and send corrections to the developer.")
+
 about = (
     heading("About")
     + tag("p", f"{P};margin-bottom:10px", tag("strong", "", esc(src["title"])))
@@ -117,6 +122,11 @@ about = (
     + tag("p", f"{P};margin-bottom:10px", esc(src["list_source"]) + ".")
     # The note's last sentence is an instruction to the publisher, not content for readers.
     + tag("p", P, esc(src["verification_note"].replace(" Have an 'alim proofread before release.", "")))
+    + subheading("Disclaimer")
+    + tag("div", "margin:0;padding:10px 14px;border-left:4px solid #c0392b;background:#fdf3f2;border-radius:8px",
+          tag("p", f"{P};margin-bottom:8px", esc(DISCLAIMER))
+          + tag("p", P, "Developer contact: "
+                + tag("a", f"color:{GREEN};font-weight:600", esc(EMAIL), href=f"mailto:{EMAIL}")))
 )
 
 snippet = tag(
