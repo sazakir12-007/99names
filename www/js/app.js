@@ -690,8 +690,8 @@
   renderChips();
   render();
 
-  // Auto update: look for a new version on launch, when the app comes back to the front and
-  // every hour. A new version installs in the background, then the app reloads into it, waiting
+  // Auto update: look for a new version on launch and when the app comes back to the front.
+  // A new version installs in the background, then the app reloads into it, waiting
   // until the reader is not auto scrolling or looking at a sheet.
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !window.Capacitor) {
     var UPDATED_KEY = "99names.updated";
@@ -723,7 +723,6 @@
         document.addEventListener("visibilitychange", function () {
           if (document.visibilityState === "visible") check();
         });
-        setInterval(check, 60 * 60 * 1000);
       }).catch(function () {});
     });
   }

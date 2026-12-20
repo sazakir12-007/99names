@@ -1,6 +1,6 @@
 {
   "name": "99names",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "The 99 Beautiful Names of Allah: an offline PWA, packaged for Android and iOS with Capacitor.",
   "scripts": {
