@@ -1,11 +1,13 @@
-// Offline-first service worker. Bump VERSION whenever the ASSETS list changes.
-const VERSION = "v7";
-const CACHE = "99names-" + VERSION;
+// Offline-first service worker. The browser re-checks js/version.js for changes, so bumping
+// APP_VERSION there installs a fresh cache and updates every installed copy.
+importScripts("js/version.js");
+const CACHE = "99names-" + self.APP_VERSION;
 const ASSETS = [
   "./",
   "index.html",
   "manifest.webmanifest",
   "css/app.css",
+  "js/version.js",
   "js/names.js",
   "js/app.js",
   "icons/favicon-48.png",

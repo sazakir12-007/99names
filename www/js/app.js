@@ -236,6 +236,7 @@
         '<h3>Disclaimer</h3>' +
         '<p class="disclaimer">This content was compiled with care from the sources cited above, but it may contain errors in the Arabic, transliteration, meanings, references or benefits. It is not a religious ruling. Please verify with qualified scholars, and send corrections to the developer.</p>' +
         '<p>Developer contact: <a href="mailto:sazakir12@gmail.com">sazakir12@gmail.com</a></p>' +
+        '<p class="muted">Version ' + esc(window.APP_VERSION || "") + '</p>' +
         '<p class="muted">Fonts: Amiri, Scheherazade New, Noto Naskh Arabic, Lateef, Reem Kufi, Aref Ruqaa, Inter and Lora, all under the SIL Open Font License.</p>' +
       "</div>";
   }
@@ -689,9 +690,41 @@
   renderChips();
   render();
 
+  // Auto update: look for a new version on launch, when the app comes back to the front and
+  // every hour. A new version installs in the background, then the app reloads into it, waiting
+  // until the reader is not auto scrolling or looking at a sheet.
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !window.Capacitor) {
+    var UPDATED_KEY = "99names.updated";
+    try {
+      if (sessionStorage.getItem(UPDATED_KEY)) {
+        sessionStorage.removeItem(UPDATED_KEY);
+        setTimeout(function () { toast("Updated to version " + window.APP_VERSION); }, 600);
+      }
+    } catch (e) {}
+
+    var hadController = !!navigator.serviceWorker.controller, updatePending = false;
+    function reloadIntoUpdate() {
+      if (!updatePending) return;
+      if (playing || openSheets.length) { setTimeout(reloadIntoUpdate, 3000); return; }
+      updatePending = false;
+      try { sessionStorage.setItem(UPDATED_KEY, "1"); } catch (e) {}
+      location.reload();
+    }
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      // The first install on a fresh visit is not an update.
+      if (!hadController) { hadController = true; return; }
+      updatePending = true;
+      reloadIntoUpdate();
+    });
+
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js").catch(function () {});
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (reg) {
+        function check() { if (navigator.onLine !== false) reg.update().catch(function () {}); }
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible") check();
+        });
+        setInterval(check, 60 * 60 * 1000);
+      }).catch(function () {});
     });
   }
 })();

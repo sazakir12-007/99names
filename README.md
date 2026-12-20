@@ -21,6 +21,7 @@ www/                  the app (deploy this folder as-is)
   css/app.css
   js/names.js         generated data (do not edit; see below)
   js/app.js           app logic
+  js/version.js       app version (bump on every release)
   fonts/              bundled Arabic and Latin fonts (SIL OFL)
   icons/              PWA icons
   sw.js               offline service worker
@@ -53,7 +54,7 @@ npm run serve        # http://localhost:8080
 
 Alternatively, serve `www/` with any static server.
 
-> When you change files in `www/`, bump `VERSION` in `www/sw.js` so installed copies update.
+> When you change files in `www/`, bump `APP_VERSION` in `www/js/version.js` (and `version` in `package.json`). Installed copies notice the new version, download it in the background and reload into it. The version is shown at the end of About.
 
 ## Publish as a website or PWA
 
